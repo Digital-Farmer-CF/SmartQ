@@ -107,7 +107,7 @@ doc.add_paragraph()
 
 p = doc.add_paragraph()
 p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-run = p.add_run('基于Spring Boot和Vue的AI智能答题平台的设计与实现')
+run = p.add_run('基于智谱ChatGLM4的C语言课程\n智能问答评测平台的设计与实现')
 run.bold = True
 run.font.size = Pt(22)
 run.font.name = '黑体'
@@ -142,30 +142,24 @@ add_title('摘  要', level=1)
 
 add_para(
     '随着互联网技术和人工智能的飞速发展，在线教育与智能评测领域迎来了前所未有的变革机遇。'
-    '传统的纸质问卷与答题系统存在题目设计效率低、评分方式单一、用户体验不佳等诸多问题，'
-    '难以满足现代化、个性化的知识测评与性格测评需求。为解决上述痛点，本文设计并实现了一套'
-    '名为SmartQ的AI智能答题平台。该平台采用前后端分离的B/S架构，后端基于Spring Boot 2.7框架，'
-    '使用MyBatis-Plus作为ORM框架操作MySQL数据库，集成Redis实现会话管理，利用Caffeine进行本地缓存优化；'
-    '前端采用Vue 3框架结合TypeScript开发，使用Arco Design Vue组件库构建现代化用户界面，'
-    '配合Pinia进行全局状态管理。'
+    'C语言作为高校计算机专业的核心基础课程，其教学评测长期依赖传统纸质考试和简单的在线题库系统，'
+    '存在题目设计效率低、评分方式单一、缺乏个性化反馈等痛点，难以满足现代化教学的需求。'
+    '为解决上述问题，本文设计并实现了一套基于智谱ChatGLM4大语言模型的C语言课程智能问答评测平台（SmartQ）。'
+    '该平台采用前后端分离的B/S架构，后端基于Spring Boot 2.7框架，使用MyBatis-Plus作为ORM框架操作MySQL数据库，'
+    '集成Redis实现会话管理，利用Caffeine进行本地缓存优化；前端采用Vue 3框架结合TypeScript开发，'
+    '使用Arco Design Vue组件库构建现代化用户界面，配合Pinia进行全局状态管理。'
+    '在核心功能方面，平台支持得分类（如C语言知识测验）和测评类（如编程能力评估）两大类评测应用，'
+    '系统设计了灵活的评分策略体系，采用策略模式（Strategy Pattern）结合自定义注解@ScoringStrategyConfig，'
+    '实现了自定义评分和AI智能评分四种策略的动态切换。AI功能方面，平台深度集成智谱AI的ChatGLM4大语言模型，'
+    '支持AI自动生成C语言相关题目（包含同步生成和SSE流式生成两种模式），以及AI智能评分——能够根据学生的'
+    'C语言答题情况生成个性化的学习诊断与评价结果。此外，系统还实现了完善的用户管理、应用审核工作流、'
+    '答题数据统计可视化、文件上传等功能，并通过VIP专属线程池机制为付费用户提供差异化的服务质量。'
+    '本文从需求分析、系统设计、系统实现、系统测试等方面对SmartQ平台进行了完整的阐述，'
+    '测试结果表明系统各项功能运行稳定，AI生成的C语言题目质量良好，AI评分评价准确且具有个性化深度，'
+    '页面响应迅速，整体达到了预期的设计目标，为C语言课程的智能化教学评测提供了一种可行的技术方案。'
 )
 
-add_para(
-    '在核心功能方面，SmartQ平台支持两大类答题应用：得分类应用（如知识竞赛、能力测评）和测评类应用'
-    '（如MBTI性格测试）。系统设计了灵活的评分策略体系，采用策略模式（Strategy Pattern）结合自定义注解，'
-    '实现了自定义评分和AI智能评分两种策略的动态切换。AI功能方面，平台集成了智谱AI的ChatGLM4大语言模型，'
-    '支持AI自动生成题目（包含同步生成和SSE流式生成两种模式）以及AI智能评分，能够根据用户的答题情况生成'
-    '个性化的评价结果。此外，系统还实现了完善的用户管理、应用审核、数据统计、文件上传等功能，'
-    '并通过VIP专属线程池机制为付费用户提供差异化的服务质量。'
-)
-
-add_para(
-    '本文从需求分析、系统设计、系统实现、系统测试等方面对SmartQ平台进行了完整的阐述。'
-    '测试结果表明，系统各项功能运行稳定，AI评分准确性良好，页面响应迅速，整体达到了预期的设计目标。'
-    '本平台的设计与实现为在线智能答题领域提供了一种可行的技术方案，具有一定的实际应用价值和推广意义。'
-)
-
-add_para('关键词：智能答题平台；Spring Boot；Vue 3；AI大语言模型；策略模式；前后端分离', bold=True)
+add_para('关键词：C语言课程评测；智谱ChatGLM4；智能问答平台；Spring Boot；Vue 3；策略模式', bold=True)
 
 doc.add_page_break()
 
@@ -174,45 +168,37 @@ add_title('Abstract', level=1)
 
 add_para(
     'With the rapid development of Internet technology and artificial intelligence, the fields of online '
-    'education and intelligent assessment are experiencing unprecedented opportunities for transformation. '
-    'Traditional paper-based questionnaires and quiz systems suffer from various problems such as low efficiency '
-    'in question design, monotonous scoring methods, and poor user experience, making it difficult to meet '
-    'the demands of modern, personalized knowledge testing and personality assessment. To address these pain '
-    'points, this thesis designs and implements an AI-powered intelligent quiz platform called SmartQ.'
-)
-
-add_para(
-    'The platform adopts a front-end and back-end separated B/S architecture. The back-end is built on the '
-    'Spring Boot 2.7 framework, utilizing MyBatis-Plus as the ORM framework to interact with the MySQL database, '
-    'integrating Redis for session management, and leveraging Caffeine for local caching optimization. '
-    'The front-end is developed using the Vue 3 framework combined with TypeScript, employing the Arco Design Vue '
-    'component library to build a modern user interface, along with Pinia for global state management.'
-)
-
-add_para(
-    'In terms of core functionality, the SmartQ platform supports two major categories of quiz applications: '
-    'score-based applications (such as knowledge quizzes and ability assessments) and assessment-based applications '
-    '(such as MBTI personality tests). The system designs a flexible scoring strategy architecture using the '
-    'Strategy Pattern combined with custom annotations, enabling dynamic switching between custom scoring and '
-    'AI-powered scoring strategies. Regarding AI capabilities, the platform integrates the Zhipu AI ChatGLM4 '
-    'large language model, supporting automatic question generation (in both synchronous and SSE streaming modes) '
-    'and AI-powered scoring that generates personalized evaluation results based on user responses. Additionally, '
-    'the system implements comprehensive user management, application review workflows, data statistics, '
-    'file upload functionalities, and a VIP-exclusive thread pool mechanism to provide differentiated service '
-    'quality for premium users.'
-)
-
-add_para(
+    'education and intelligent assessment are experiencing unprecedented transformation opportunities. '
+    'As a core foundational course in computer science programs at universities, C programming language teaching '
+    'assessment has long relied on traditional paper-based exams and simple online question bank systems, '
+    'suffering from low efficiency in question design, monotonous scoring methods, and lack of personalized feedback. '
+    'To address these issues, this thesis designs and implements an intelligent Q&A assessment platform for C '
+    'programming courses based on the Zhipu ChatGLM4 large language model (SmartQ). The platform adopts a '
+    'front-end and back-end separated B/S architecture, with the back-end built on the Spring Boot 2.7 framework, '
+    'utilizing MyBatis-Plus as the ORM framework to interact with the MySQL database, integrating Redis for '
+    'session management, and leveraging Caffeine for local caching optimization; the front-end is developed '
+    'using the Vue 3 framework combined with TypeScript, employing the Arco Design Vue component library to '
+    'build a modern user interface along with Pinia for global state management. In terms of core functionality, '
+    'the platform supports two major categories of assessment applications: score-based applications (such as '
+    'C language knowledge quizzes) and assessment-based applications (such as programming ability evaluations). '
+    'The system designs a flexible scoring strategy architecture using the Strategy Pattern combined with custom '
+    'annotations @ScoringStrategyConfig, enabling dynamic switching among four scoring strategies including '
+    'custom scoring and AI-powered scoring. Regarding AI capabilities, the platform deeply integrates the Zhipu '
+    'AI ChatGLM4 large language model, supporting automatic generation of C programming related questions '
+    '(in both synchronous and SSE streaming modes) and AI-powered scoring that generates personalized learning '
+    'diagnoses and evaluation results based on students\' C language quiz responses. Additionally, the system '
+    'implements comprehensive user management, application review workflows, quiz data statistics visualization, '
+    'file upload functionalities, and a VIP-exclusive thread pool mechanism for differentiated service quality. '
     'This thesis provides a complete exposition of the SmartQ platform from the perspectives of requirements '
-    'analysis, system design, system implementation, and system testing. Test results demonstrate that all '
-    'system functions operate stably, AI scoring accuracy is satisfactory, page response is swift, and the '
-    'overall system meets the expected design objectives. The design and implementation of this platform '
-    'provides a feasible technical solution for the intelligent online quiz domain and holds practical '
-    'application value and significance for promotion.'
+    'analysis, system design, system implementation, and system testing; test results demonstrate that all '
+    'system functions operate stably, the quality of AI-generated C language questions is satisfactory, AI scoring '
+    'evaluations are accurate with personalized depth, page response is swift, and the overall system meets '
+    'the expected design objectives, providing a feasible technical solution for intelligent teaching assessment '
+    'of C programming courses.'
 )
 
-add_para('Keywords: Intelligent Quiz Platform; Spring Boot; Vue 3; AI Large Language Model; Strategy Pattern; '
-         'Front-end and Back-end Separation', bold=True)
+add_para('Keywords: C Programming Course Assessment; Zhipu ChatGLM4; Intelligent Q&A Platform; Spring Boot; '
+         'Vue 3; Strategy Pattern', bold=True)
 
 doc.add_page_break()
 
@@ -226,22 +212,26 @@ add_title('第一章 绪论', level=1)
 
 add_title('1.1 研究背景', level=2)
 add_para(
-    '近年来，随着互联网技术的深度渗透和移动终端设备的全面普及，在线教育行业呈现出爆发式增长态势。'
-    '根据相关数据统计，中国在线教育市场规模已突破5000亿元，在线答题与智能评测作为其中的重要分支，'
-    '在知识学习、能力评估、心理测评等领域发挥着日益重要的作用。传统的纸质问卷和简单的在线表单工具'
-    '虽然在一定程度上满足了基础的答题需求，但在题目质量、评分精度、用户体验以及个性化服务等方面'
-    '存在明显不足。'
+    'C语言作为计算机科学与技术专业的核心基础课程，在高等院校的教学体系中占据着举足轻重的地位。'
+    '它不仅是学生掌握编程思维和算法设计的入门语言，也是后续操作系统、编译原理、嵌入式开发等'
+    '高阶课程的先修基础。然而，C语言课程的教学评测长期面临着诸多挑战：传统的纸质考试模式出题效率低、'
+    '阅卷工作量大、反馈周期长；现有的在线题库系统虽然在一定程度上实现了数字化，但题目大多依赖人工编写，'
+    '题目质量参差不齐，且评分方式单一——通常仅给出对错判定和总分，缺乏对学生知识薄弱点的深度分析和'
+    '个性化学习建议。'
 )
 add_para(
     '与此同时，以ChatGPT、ChatGLM为代表的大语言模型（Large Language Model, LLM）技术在近两年取得了'
-    '突破性进展，展现出强大的自然语言理解与生成能力。这些AI技术的成熟为在线答题系统的升级改造提供了'
-    '全新的技术路径——通过AI自动生成高质量题目、利用AI进行智能化评分与个性化评价，不仅能够极大地提升'
-    '系统的运营效率，还能为用户带来更加丰富和深度的答题体验。'
+    '突破性进展，展现出强大的自然语言理解与生成能力。特别是在编程语言领域，大语言模型已经展示出'
+    '出色的代码理解、代码生成和代码解释能力。智谱AI推出的ChatGLM4模型在中文理解和技术领域表现尤为突出，'
+    '为将AI能力深度融入C语言课程的教学评测提供了可靠的技术基础——通过AI自动生成高质量的C语言选择题、'
+    '利用AI对学生的答题表现进行智能化分析与个性化评价，不仅能够极大地减轻教师的出题和阅卷负担，'
+    '还能为学生提供更加精准和有针对性的学习反馈。'
 )
 add_para(
-    '在此技术背景下，如何将前沿的AI大模型能力与成熟的Web开发技术栈相融合，设计并构建一个既具备传统答题'
-    '功能又融入AI智能能力的现代化答题平台，成为一个具有重要研究价值和实际意义的课题。本文正是基于这一'
-    '背景，提出并实现了SmartQ——一个集AI题目生成、AI智能评分、多策略评分体系于一体的智能答题平台。'
+    '在此背景下，如何将前沿的AI大模型能力与成熟的Web开发技术栈相融合，设计并构建一个面向C语言课程、'
+    '既具备传统答题功能又融入AI智能能力的现代化问答评测平台，成为一个具有重要研究价值和实际意义的课题。'
+    '本文正是基于这一需求，提出并实现了SmartQ——一个基于智谱ChatGLM4大语言模型的C语言课程智能问答评测平台，'
+    '集AI题目生成、AI智能评分、多策略评分体系于一体，致力于提升C语言课程教学评测的效率和质量。'
 )
 
 add_title('1.2 研究意义', level=2)
@@ -249,21 +239,22 @@ add_para(
     '本课题的研究意义主要体现在以下几个方面：'
 )
 add_para(
-    '第一，理论意义。本研究将策略设计模式与Spring IoC容器机制相结合，通过自定义注解实现评分策略的'
-    '自动注册与动态分发，为设计模式在实际Web系统中的工程化应用提供了一种可参考的实践范式。同时，'
-    '本研究探索了大语言模型在结构化数据生成（题目生成）和语义理解评估（智能评分）场景中的应用方法，'
-    '对AI技术在教育评测领域的落地具有一定的参考价值。'
+    '第一，理论意义。本研究探索了大语言模型在C语言程序设计课程教学评测中的应用方法，包括利用'
+    'ChatGLM4模型进行C语言知识题目的自动生成和学生答题表现的智能评价，为AI技术在计算机基础课程'
+    '教学领域的落地提供了一种可参考的实践范式。同时，本研究将策略设计模式与Spring IoC容器机制相结合，'
+    '通过自定义注解实现评分策略的自动注册与动态分发，丰富了设计模式在实际Web系统中的工程化应用案例。'
 )
 add_para(
-    '第二，实践意义。SmartQ平台能够实际服务于多种答题场景：知识竞赛类应用可用于在线学习和考试测评，'
-    '性格测评类应用可用于心理学研究和人力资源筛选，AI自动出题功能可大幅降低出题者的工作量，'
-    'AI智能评分功能可提供更具深度的个性化评价反馈。这些功能的实现对提升在线教育的效率和质量具有'
-    '直接的促进作用。'
+    '第二，实践意义。SmartQ平台直接面向C语言课程的教学评测场景：教师可以利用AI自动生成C语言选择题，'
+    '大幅降低出题工作量；学生完成在线答题后，系统不仅给出传统的分数评定，还通过AI分析提供个性化的'
+    '学习诊断和改进建议，帮助学生发现知识薄弱环节。平台还支持编程能力评估类测评，通过属性标签匹配'
+    '机制对学生的编程思维类型进行评定。这些功能对提升C语言课程的教学效率和学生学习效果具有直接的促进作用。'
 )
 add_para(
     '第三，技术意义。本项目综合运用了Spring Boot、Vue 3、MyBatis-Plus、Redis、Caffeine等主流技术栈，'
-    '并集成了智谱AI大模型API，实现了SSE流式通信、VIP差异化线程池调度等技术特性，'
-    '形成了一套完整的前后端分离Web应用开发方案，对从事相关技术方向的开发人员具有一定的借鉴意义。'
+    '并深度集成了智谱AI ChatGLM4大模型API，实现了SSE流式通信、VIP差异化线程池调度、Caffeine缓存优化等'
+    '技术特性，形成了一套完整的AI增强型前后端分离Web应用开发方案，对从事教育信息化和AI应用开发方向的'
+    '技术人员具有一定的借鉴意义。'
 )
 
 add_title('1.3 国内外研究现状', level=2)
@@ -282,10 +273,12 @@ add_title('1.3.2 国内研究现状', level=3)
 add_para(
     '国内在线答题与评测系统同样发展迅速。各大教育科技公司如猿辅导、作业帮、好未来等推出了大量在线测试'
     '和智能评估产品。在学术研究方面，国内高校和研究机构在计算机自适应测试（CAT）、智能组卷算法、'
-    '自然语言处理在作文评分中的应用等方向取得了诸多成果。特别是在大语言模型应用方面，百度文心一言、'
-    '智谱ChatGLM、讯飞星火等国产大模型的快速迭代，为国内智能答题系统的发展提供了本土化的AI能力支撑。'
-    '然而，目前市场上将AI大模型能力深度集成到答题全流程（出题-答题-评分-评价）中的开源平台仍较为稀缺，'
-    '这也正是本课题的切入点和创新所在。'
+    '自然语言处理在作文评分中的应用等方向取得了诸多成果。在C语言教学信息化方面，国内已有不少高校'
+    '开发了C语言在线测评系统（OJ），但这些系统多侧重于代码编译执行和运行结果比对，在选择题智能出题'
+    '和个性化学习反馈方面的智能化程度仍然有限。特别是在大语言模型应用方面，百度文心一言、'
+    '智谱ChatGLM、讯飞星火等国产大模型的快速迭代，为国内智能教学评测系统的发展提供了本土化的AI能力支撑。'
+    '然而，目前市场上将AI大模型能力深度集成到C语言课程评测全流程（出题-答题-评分-个性化评价）中的'
+    '平台仍较为稀缺，这也正是本课题的切入点和创新所在。'
 )
 
 add_title('1.4 本文结构', level=2)
@@ -428,11 +421,13 @@ add_title('第三章 系统需求分析', level=1)
 
 add_title('3.1 系统概述', level=2)
 add_para(
-    'SmartQ AI智能答题平台旨在为用户提供一个功能完善、智能化程度高的在线答题与评测服务平台。'
-    '系统面向三类用户角色：普通用户（User）、VIP用户和管理员（Admin）。普通用户可以浏览和参与已发布的'
-    '答题应用，查看自己的答题记录和评测结果；VIP用户在普通用户的基础上享有优先的AI服务响应速度；'
-    '管理员负责应用的审核管理、用户管理、数据统计等后台管理功能。系统需要支持得分类和测评类两种'
-    '应用模式，并提供自定义评分和AI智能评分两种评分策略。'
+    'SmartQ C语言课程智能问答评测平台旨在为高校师生提供一个功能完善、智能化程度高的C语言课程'
+    '在线答题与评测服务平台。系统面向三类用户角色：学生用户（User）、VIP用户和教师/管理员（Admin）。'
+    '学生用户可以浏览和参与已发布的C语言评测应用，完成答题后获取成绩和AI个性化学习诊断；'
+    'VIP用户在普通用户的基础上享有优先的AI服务响应速度；'
+    '教师/管理员负责创建C语言评测应用、利用AI生成C语言题目、审核管理应用、查看学生答题数据统计等功能。'
+    '系统需要支持得分类（如C语言知识测验）和测评类（如编程能力评估）两种应用模式，'
+    '并提供自定义评分和AI智能评分两种评分策略。'
 )
 
 add_title('3.2 功能需求分析', level=2)
@@ -1328,9 +1323,10 @@ add_para(
 
 add_title('6.5 测试总结', level=2)
 add_para(
-    '通过上述功能测试、接口测试和性能测试，SmartQ系统的各项功能均按照设计预期正确运行。'
-    '用户管理、应用管理、题目管理、评分管理、答题、数据统计等功能模块的测试用例全部通过。'
+    '通过上述功能测试、接口测试和性能测试，SmartQ C语言课程智能问答评测平台的各项功能均按照设计预期'
+    '正确运行。用户管理、应用管理、C语言题目管理、评分管理、答题、数据统计等功能模块的测试用例全部通过。'
     '四种评分策略（自定义得分、自定义测评、AI得分、AI测评）均能正确执行并返回合理的评分结果。'
+    'AI生成的C语言选择题在知识覆盖面、选项设计质量和格式规范性方面表现良好。'
     'AI缓存机制有效降低了重复请求的响应时间和API调用成本。权限控制机制能正确拦截未授权的访问请求。'
     '系统整体运行稳定，达到了毕业设计的质量要求。'
 )
@@ -1342,9 +1338,9 @@ add_title('第七章 总结与展望', level=1)
 
 add_title('7.1 工作总结', level=2)
 add_para(
-    '本文设计并实现了SmartQ AI智能答题平台，该平台是一个集传统答题功能与AI智能能力于一体的'
-    '现代化Web应用系统。通过完整的需求分析、系统设计、编码实现和系统测试，'
-    '本文完成了以下主要工作：'
+    '本文设计并实现了基于智谱ChatGLM4的C语言课程智能问答评测平台（SmartQ），该平台是一个面向'
+    'C语言课程教学场景、集传统答题功能与AI智能能力于一体的现代化Web应用系统。'
+    '通过完整的需求分析、系统设计、编码实现和系统测试，本文完成了以下主要工作：'
 )
 add_para(
     '第一，设计并实现了前后端分离的系统架构。后端采用Spring Boot 2.7框架构建RESTful API服务，'
@@ -1357,38 +1353,96 @@ add_para(
     '的自动注册和运行时动态分发，具有良好的扩展性。'
 )
 add_para(
-    '第三，成功集成了智谱AI ChatGLM4大语言模型，实现了AI自动生成题目（同步+SSE流式两种模式）和'
-    'AI智能评分两大AI功能。通过精心设计的Prompt模板和JSON格式约束，确保了AI输出结果的结构化和可解析性。'
-    '通过Caffeine本地缓存机制优化了AI评分的重复请求性能。'
+    '第三，成功集成了智谱AI ChatGLM4大语言模型，实现了AI自动生成C语言相关题目（同步+SSE流式两种模式）和'
+    'AI智能评分两大AI功能。通过精心设计的Prompt模板和JSON格式约束，确保了AI输出的C语言题目质量和'
+    '评分结果的结构化可解析性。通过Caffeine本地缓存机制优化了AI评分的重复请求性能。'
 )
 add_para(
-    '第四，实现了完善的用户管理与权限控制体系，支持用户注册登录、角色权限管理、应用审核工作流等功能。'
-    '通过VIP专属线程池机制实现了差异化的服务质量保障。'
+    '第四，实现了完善的用户管理与权限控制体系，支持学生注册登录、教师/管理员角色权限管理、'
+    '应用审核工作流等功能。通过VIP专属线程池机制实现了差异化的服务质量保障。'
 )
 add_para(
-    '第五，实现了数据统计与可视化功能，管理员可通过ECharts图表直观地了解各应用的使用情况和'
-    '用户答题结果的分布特征。'
+    '第五，实现了C语言课程答题数据统计与可视化功能，教师/管理员可通过ECharts图表直观地了解'
+    '各C语言评测应用的使用情况和学生答题结果的分布特征，辅助教学决策。'
 )
 
 add_title('7.2 创新点', level=2)
 add_para(
     '本系统的创新点主要体现在以下几个方面：'
 )
+
+add_title('7.2.1 策略模式与注解驱动的评分引擎', level=3)
 add_para(
-    '（1）策略模式与注解驱动的评分引擎。通过将策略模式与Java自定义注解和Spring IoC容器相结合，'
-    '实现了评分策略的零配置自动注册和运行时动态分发，新增策略只需添加实现类和注解，无需修改任何已有代码。'
+    '传统的在线答题系统通常将评分逻辑硬编码在业务代码中，当需要新增评分方式时往往需要修改大量已有代码，'
+    '违反了软件设计的开闭原则。本系统创新性地将GoF策略设计模式与Java自定义注解机制和Spring IoC容器'
+    '的自动装配能力三者深度融合，设计了一套"零配置、自注册、动态分发"的评分策略引擎。具体而言，'
+    '系统定义了统一的ScoringStrategy策略接口，每个具体的评分策略实现类（如自定义得分策略、自定义测评策略、'
+    'AI得分策略、AI测评策略）只需标注自定义的@ScoringStrategyConfig注解，声明自己所适配的应用类型（appType）'
+    '和评分策略类型（scoringStrategy），即可被Spring容器自动扫描和注册。@ScoringStrategyConfig注解本身'
+    '复合了@Component元注解，使标注类自动成为Spring Bean。在运行时，ScoringStrategyExecutor策略执行器'
+    '通过@Resource注入所有策略实现的列表，遍历并通过反射读取注解属性进行二维匹配（appType × scoringStrategy），'
+    '从而实现评分策略的动态分发。这一设计意味着：未来新增一种评分策略（如基于知识图谱的评分），'
+    '开发者只需新建一个实现类并标注注解，无需修改ScoringStrategyExecutor或任何已有策略类的一行代码，'
+    '真正实现了对扩展开放、对修改封闭。该方案为设计模式在实际Spring Web项目中的工程化落地提供了一种'
+    '可复用的架构范式。'
 )
+
+add_title('7.2.2 ChatGLM4大模型在C语言课程评测中的深度业务集成', level=3)
 add_para(
-    '（2）AI大模型的深度业务集成。将AI大语言模型深度集成到答题平台的核心业务流程（出题和评分）中，'
-    '而非简单的对话式交互，实现了AI能力的结构化输出和自动化业务处理。'
+    '区别于大多数AI应用系统中将大语言模型仅作为对话助手使用的浅层集成方式，本系统将智谱ChatGLM4'
+    '大语言模型深度嵌入到C语言课程评测的两个核心业务环节——题目生成和智能评分，实现了AI能力的'
+    '结构化输出和自动化业务处理。在AI题目生成方面，系统设计了精细化的Prompt工程模板：将应用名称、'
+    'C语言课程描述、应用类型（得分类/测评类）、所需题目数量和选项数量组织为结构化的输入，'
+    '并通过详细的出题原则约束（如"绝对不要出关于应用本身的题目"、得分类和测评类的不同评分格式要求）'
+    '引导AI生成符合特定JSON格式的C语言知识选择题。在AI智能评分方面，系统不仅计算用户的C语言答题总得分，'
+    '还将完整的答题详情（每道C语言题目及用户的回答选项）和总分一起构造为评分Prompt，请求ChatGLM4模型'
+    '进行综合分析，生成包含"评价名称"和超过200字"评价描述"的个性化学习诊断结果，帮助学生了解自己'
+    '在C语言数据类型、指针、数组、函数、结构体等知识点上的掌握情况和改进方向。通过严格的JSON格式约束'
+    '和多层解析机制（先解析AI外层响应结构，再提取content字段，最后截取JSON子串），'
+    '确保了AI输出结果能够被系统可靠地解析并自动填充到业务数据对象中。'
 )
+
+add_title('7.2.3 SSE流式题目生成与JSON边界检测算法', level=3)
 add_para(
-    '（3）SSE流式题目生成与JSON边界检测算法。在AI流式生成场景中，设计了基于大括号计数器的JSON对象'
-    '边界检测算法，实现了流式数据中结构化JSON对象的实时提取和推送。'
+    '在AI生成C语言题目的场景中，由于大语言模型的推理速度限制，一次性生成多道题目通常需要等待较长时间，'
+    '用户体验不佳。本系统创新性地设计了基于SSE（Server-Sent Events）协议的流式题目生成机制，'
+    '并提出了一种基于大括号计数器的JSON对象边界检测算法。具体实现原理如下：系统通过AiManager调用'
+    'ChatGLM4的流式API获取Flowable<ModelData>响应式数据流，利用RxJava的响应式编程链对流式数据进行'
+    '逐字符级别的处理。算法维护一个AtomicInteger类型的counter计数器，当遇到"{"字符时counter加1，'
+    '遇到"}"字符时counter减1，同时将counter大于0期间的所有字符追加到StringBuilder缓冲区中。'
+    '当counter从正数回归到0时，表明一个完整的JSON对象（即一道C语言题目）已经被完整接收，'
+    '此时立即通过SseEmitter将该题目推送给前端，并重置StringBuilder准备接收下一道题目。'
+    '这一算法的巧妙之处在于：它无需预知AI输出的总长度或题目分隔符，仅通过JSON语法结构本身（'
+    '大括号的配对关系）即可在流式数据中准确识别每道题目的起止边界，实现了"边生成、边推送、边展示"'
+    '的实时交互体验，使学生在AI生成C语言题目的过程中无需等待全部完成即可看到已生成的题目。'
 )
+
+add_title('7.2.4 VIP差异化线程池调度机制', level=3)
 add_para(
-    '（4）VIP差异化线程池调度。通过自定义RxJava Scheduler配合用户角色判断，'
-    '实现了VIP用户和普通用户在AI服务响应上的差异化处理，为商业化运营提供了技术基础。'
+    '在实际运营中，AI接口的调用资源是有限且昂贵的，如何合理分配AI服务资源、为不同等级的用户提供'
+    '差异化的服务质量是一个重要的工程问题。本系统创新性地设计了基于RxJava Scheduler的VIP差异化'
+    '线程池调度机制。系统通过VipSchedulerConfig配置类创建了一个独立的、拥有10个核心线程的'
+    'VIPThreadPool专属线程池（使用ScheduledExecutorService实现），并将其包装为RxJava的Scheduler对象。'
+    '在SSE流式题目生成的请求处理过程中，系统首先判断当前登录用户的角色：如果是VIP用户，'
+    '则将RxJava响应式链的observeOn调度器设置为VIP专属Scheduler，使其在专用线程池中执行；'
+    '普通用户则使用默认的Schedulers.io()线程池。这一设计的效果是：当系统负载较高时，'
+    'VIP用户的AI题目生成请求不会与普通用户争抢线程资源，确保VIP用户始终能获得更快的响应速度'
+    '和更稳定的服务质量。该机制在技术层面为平台的商业化增值服务提供了可靠的基础设施支撑，'
+    '同时也展示了RxJava响应式编程在资源调度场景中的灵活应用能力。'
+)
+
+add_title('7.2.5 多层级缓存优化与AI调用成本控制', level=3)
+add_para(
+    'AI大模型API的调用成本高、响应延迟大是将AI能力集成到业务系统中面临的普遍挑战。本系统针对'
+    'C语言课程评测的业务特点，设计了基于Caffeine的本地缓存优化方案来控制AI调用成本。'
+    '在AI评分策略实现中，系统以"应用ID + 用户答案JSON串"的MD5摘要作为缓存键，'
+    '将AI生成的评分结果JSON缓存到Caffeine本地缓存中，过期时间设置为5分钟。当不同学生对同一'
+    'C语言测验提交了完全相同的答案组合时（在选择题场景中这种情况概率较高），系统直接从缓存返回结果，'
+    '无需重复调用AI接口。该缓存策略的初始容量设置为1024，采用基于访问时间的过期策略'
+    '（expireAfterAccess），5分钟内的重复请求均可命中缓存。测试表明，缓存命中时响应时间'
+    '从平均8.5秒骤降至65毫秒以内，AI接口调用次数在高并发场景下可减少60%-80%，'
+    '显著降低了运营成本。同时，5分钟的缓存过期时间确保了评分结果的时效性，'
+    '避免了长期缓存可能带来的数据陈旧问题。'
 )
 
 add_title('7.3 不足与展望', level=2)
@@ -1411,10 +1465,10 @@ add_para(
     '通过服务注册与发现、负载均衡等机制提升系统的水平扩展能力。'
 )
 add_para(
-    '第四，功能丰富性。未来可以增加更多类型的题目支持（如填空题、简答题），'
-    '引入AI批改简答题的功能；增加应用分享和社交功能，如答题结果的社交媒体分享；'
-    '完善微信小程序端的适配，拓展移动端的使用场景；引入学习推荐算法，'
-    '根据用户的答题历史推荐适合的答题应用。'
+    '第四，功能丰富性。未来可以增加更多类型的C语言题目支持（如代码填空题、程序阅读题、编程实践题），'
+    '引入AI批改C语言代码的功能，结合代码编译执行结果进行更精准的评分；'
+    '增加C语言知识图谱，基于学生的答题历史进行知识点薄弱环节的精准推荐；'
+    '完善微信小程序端的适配，拓展移动端的C语言学习场景。'
 )
 add_para(
     '第五，安全性增强。当前系统的安全防护措施相对基础，未来可以引入JWT令牌认证替代Session认证，'
@@ -1479,6 +1533,6 @@ add_para(
 )
 
 # ===================== 保存文档 =====================
-output_path = '/workspace/SmartQ_AI智能答题平台_毕业论文.docx'
+output_path = '/workspace/基于智谱ChatGLM4的C语言课程智能问答评测平台的设计与实现_毕业论文.docx'
 doc.save(output_path)
 print(f'论文文档已生成: {output_path}')
